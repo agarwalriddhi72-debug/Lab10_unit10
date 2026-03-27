@@ -68,3 +68,52 @@ class WordAnalyzer:
 
         for word in sorted_words:
             print(f"{word:<10} :: {self.__frequencies[word]}")
+
+        
+def main():
+    """
+    Main function that runs the program.
+    """
+
+    #Creates dictonary with all file names
+    files: dict[str, str] = {
+        "1": "monte_cristo.txt",
+        "2": "princess_mars.txt",
+        "3": "Tarzan.txt",
+        "4": "treasure_island.txt"
+    }
+
+    while True:
+        print("\n--- Word Analyzer ---")
+        print("Please select a file to analyze:")
+        print("1. The Count of Monte Cristo")
+        print("2. A Princess of Mars")
+        print("3. Tarzan")
+        print("4. Treasure Island")
+        print("5. Exit")
+
+        choice: str = input("\nEnter your choice (1-5): ")
+
+        if choice == "5":
+            print("\nGoodbye!")
+            break
+        
+        elif choice not in files:
+            print("Invalid choice. Please select from 1-5.")
+            input("\n Press Enter to return to the menu...")
+            continue
+        
+        filename: str = files[choice]
+        print(f"\nProcessing '{filename}'...")
+        
+        analyzer = WordAnalyzer(filename)
+
+        success: bool = analyzer.process_file()
+
+        if success:
+            analyzer.print_report()
+
+        input("\nPress Enter to return to the menu...")
+
+if __name__ == "__main__":
+    main()
